@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0b0b0c;
+  --paper: #f7f5f0;
+  --gold: #b08d47;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.container-vinals {
+  @apply mx-auto w-full max-w-6xl px-6;
+}
+
+.section-label {
+  @apply text-xs uppercase tracking-widest2 text-gold-dark font-sans font-medium;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 bg-ink text-paper px-7 py-3 text-sm uppercase tracking-widest2 font-sans transition-colors hover:bg-gold-dark;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 border border-ink/30 text-ink px-7 py-3 text-sm uppercase tracking-widest2 font-sans transition-colors hover:border-ink hover:bg-ink hover:text-paper;
+}
+
+.placeholder-frame {
+  @apply relative flex aspect-square w-full items-center justify-center overflow-hidden border border-ink/15 bg-gradient-to-br from-ink/[0.04] to-ink/[0.08];
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(11, 11, 12, 0.04),
+    rgba(11, 11, 12, 0.04) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}

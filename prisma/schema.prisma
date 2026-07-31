@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Los 3 diseños fijos del catálogo permanente de Viñals
+model Product {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  tagline     String
+  description String
+  priceCents  Int
+  images      String // JSON array de rutas en /public/images/products
+  active      Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  orderItems  OrderItem[]
+}
+
+// Serie limitada y numerada (máx. 50 uds) inspirada en una localidad de Aragón
+model LimitedEdition {
+  id             String      @id @default(cuid())
+  slug           String      @unique
+  town           String // Localidad de Aragón que inspira el diseño
+  province       String // Huesca / Teruel / Zaragoza
+  name           String
+  description    String
+  priceCents     Int
+  totalUnits     Int         @default(50)
+  soldUnits      Int         @default(0)
+  images         String // JSON array de rutas en /public/images/exclusivos
+  status         String      @default("proximamente") // proximamente | disponible | agotado
+  createdAt      DateTime    @default(now())
+  orderItems     OrderItem[]
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  stripeSessionId String      @unique
+  customerEmail   String?
+  status          String      @default("pending") // pending | paid | failed
+  totalCents      Int
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id               String          @id @default(cuid())
+  order            Order           @relation(fields: [orderId], references: [id])
+  orderId          String
+  product          Product?        @relation(fields: [productId], references: [id])
+  productId        String?
+  limitedEdition   LimitedEdition? @relation(fields: [limitedEditionId], references: [id])
+  limitedEditionId String?
+  editionNumber    Int? // nº de unidad asignado dentro de la serie (1-50)
+  name             String
+  quantity         Int
+  unitPriceCents   Int
+}
