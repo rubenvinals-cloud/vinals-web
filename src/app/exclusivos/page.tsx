@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
+import { getEditions } from "@/lib/catalog";
 import ExclusivoCard from "@/components/ExclusivoCard";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ExclusivosPage() {
-  const editions = await prisma.limitedEdition.findMany({
-    orderBy: { createdAt: "asc" },
-  });
+  const editions = await getEditions();
 
   return (
     <div className="container-vinals py-20">

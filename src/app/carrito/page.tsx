@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
+import { DEMO_CHECKOUT_MESSAGE, DEMO_MODE } from "@/lib/demo";
 import { formatPrice } from "@/lib/stripe";
 
 export default function CarritoPage() {
@@ -101,9 +102,18 @@ export default function CarritoPage() {
       <div className="mt-8 flex flex-col items-end gap-4">
         <p className="font-serif text-2xl">Total: {formatPrice(totalCents)}</p>
         {error && <p className="font-sans text-sm text-red-600">{error}</p>}
-        <button className="btn-primary" onClick={handleCheckout} disabled={loading}>
-          {loading ? "Redirigiendo…" : "Finalizar compra"}
-        </button>
+        {DEMO_MODE ? (
+          <>
+            <p className="font-sans text-sm text-ink/60">{DEMO_CHECKOUT_MESSAGE}</p>
+            <button className="btn-outline pointer-events-none opacity-40" disabled>
+              Compra desactivada
+            </button>
+          </>
+        ) : (
+          <button className="btn-primary" onClick={handleCheckout} disabled={loading}>
+            {loading ? "Redirigiendo…" : "Finalizar compra"}
+          </button>
+        )}
       </div>
     </div>
   );

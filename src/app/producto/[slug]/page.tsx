@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { getProduct } from "@/lib/catalog";
 import { formatPrice } from "@/lib/stripe";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import AddToCartButton from "@/components/AddToCartButton";
@@ -13,7 +13,7 @@ export default async function ProductoPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await prisma.product.findUnique({ where: { slug } });
+  const product = await getProduct(slug);
   if (!product || !product.active) notFound();
 
   const images: string[] = JSON.parse(product.images);

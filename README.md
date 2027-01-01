@@ -26,6 +26,13 @@ Abre http://localhost:3000
 4 ediciones exclusivas de ejemplo (Albarracín, Alquézar, Aínsa, Sos del Rey
 Católico).
 
+### Modo demo (sin base de datos ni Stripe)
+
+Si no hay `DATABASE_URL` al compilar o arrancar en desarrollo, la web usa el
+catálogo de ejemplo de `src/lib/sample-data.ts` (el mismo del seed), muestra un
+aviso de demostración y desactiva la compra. Para probarlo basta con
+`npm install` y `npm run dev`, sin crear `.env` ni `.env.local`.
+
 ## Cómo añadir las imágenes de los relojes (cuando estén listas)
 
 Todavía no hay diseños fotografiados, así que cada reloj muestra un

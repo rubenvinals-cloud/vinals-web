@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { getEdition } from "@/lib/catalog";
 import { formatPrice } from "@/lib/stripe";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import AddToCartButton from "@/components/AddToCartButton";
@@ -13,7 +13,7 @@ export default async function ExclusivoPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const edition = await prisma.limitedEdition.findUnique({ where: { slug } });
+  const edition = await getEdition(slug);
   if (!edition) notFound();
 
   const images: string[] = JSON.parse(edition.images);
