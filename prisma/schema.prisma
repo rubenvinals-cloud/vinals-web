@@ -42,7 +42,7 @@ model Order {
   id              String      @id @default(cuid())
   stripeSessionId String      @unique
   customerEmail   String?
-  status          String      @default("pending") // pending | paid | failed
+  status          String      @default("pending") // pending | paid | failed | sin_stock (cobrado sin unidades: reembolsar)
   totalCents      Int
   createdAt       DateTime    @default(now())
   items           OrderItem[]

@@ -79,8 +79,28 @@ introducir tarjetas en tu propio servidor).
   siguiente número disponible (`soldUnits + 1`) y se guarda en el pedido.
 - Cuando `soldUnits` alcanza `totalUnits`, la edición pasa automáticamente a
   estado `agotado` y deja de poder comprarse.
+- Si dos personas pagan a la vez la última unidad, la segunda queda con el
+  pedido en estado `sin_stock`: está cobrado pero no tiene número. **El
+  reembolso se hace a mano** desde el panel de Stripe (las líneas afectadas
+  son las ediciones con `editionNumber` vacío).
 - Los estados posibles de una edición son: `proximamente`, `disponible`,
   `agotado` (se cambian desde Prisma Studio).
+
+## Pruebas
+
+Comprueban la compra de ediciones numeradas contra un Postgres de pruebas. No
+usan claves de Stripe. **Vacían las tablas**, así que usa una base aparte cuyo
+nombre contenga `test`; cada vez que cambie el esquema, repite el `db push`:
+
+```powershell
+$env:TEST_DATABASE_URL="postgresql://usuario:clave@localhost:5432/vinals_test"
+$env:DATABASE_URL=$env:TEST_DATABASE_URL
+npx prisma db push
+npm test
+```
+
+(En PowerShell; al terminar, cierra esa ventana para no dejar `DATABASE_URL`
+apuntando a la base de pruebas.)
 
 ## Estructura del proyecto
 
