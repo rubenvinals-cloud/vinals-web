@@ -28,10 +28,15 @@ export async function POST(request: Request) {
     unitPriceCents: number;
     productId?: string;
     limitedEditionId?: string;
-    editionNumber?: number;
   }[] = [];
 
+  // Unidades pedidas por edición, por si llega repetida en varias líneas
+  const requestedUnits = new Map<string, number>();
+
   for (const item of items) {
+    if (!Number.isInteger(item.quantity) || item.quantity < 1) {
+      return NextResponse.json({ error: "Cantidad no válida" }, { status: 400 });
+    }
     if (item.kind === "product") {
       const product = await prisma.product.findUnique({ where: { slug: item.slug } });
       if (!product || !product.active) {
@@ -63,7 +68,9 @@ export async function POST(request: Request) {
         );
       }
       const remaining = edition.totalUnits - edition.soldUnits;
-      if (item.quantity > remaining) {
+      const requested = (requestedUnits.get(edition.id) ?? 0) + item.quantity;
+      requestedUnits.set(edition.id, requested);
+      if (requested > remaining) {
         return NextResponse.json(
           {
             error: `Solo quedan ${remaining} unidades de "${edition.name}"`,
@@ -76,9 +83,8 @@ export async function POST(request: Request) {
           currency: "eur",
           product_data: {
             name: `${edition.name} — ${edition.town}`,
-            description: `Edición numerada, unidad reservada del ${edition.soldUnits + 1} al ${
-              edition.soldUnits + item.quantity
-            } de ${edition.totalUnits}`,
+            // El número lo asigna el webhook al cobrar: aquí aún no hay reserva
+            description: `Edición numerada de ${edition.totalUnits} unidades. El número se asigna al confirmarse el pago`,
           },
           unit_amount: edition.priceCents,
         },
@@ -89,8 +95,6 @@ export async function POST(request: Request) {
         quantity: item.quantity,
         unitPriceCents: edition.priceCents,
         limitedEditionId: edition.id,
-        // número inicial reservado; el rango se confirma al pagar
-        editionNumber: edition.soldUnits + 1,
       });
     }
   }

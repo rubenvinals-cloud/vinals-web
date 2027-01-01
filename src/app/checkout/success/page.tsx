@@ -49,7 +49,14 @@ export default async function CheckoutSuccessPage({
             <p>Total</p>
             <p>{formatPrice(order.totalCents)}</p>
           </div>
-          {order.status !== "paid" && (
+          {order.status === "sin_stock" && (
+            <p className="font-sans text-sm text-red-600">
+              La edición se agotó mientras se completaba tu pago. Las líneas sin
+              número de serie no se pueden servir: contactaremos contigo para
+              devolverte su importe.
+            </p>
+          )}
+          {order.status !== "paid" && order.status !== "sin_stock" && (
             <p className="font-sans text-xs italic text-ink/40">
               Confirmando el pago… si el número de serie no aparece todavía,
               recibirás la confirmación por email en unos minutos.

@@ -112,6 +112,7 @@ async function main() {
   for (const e of EXCLUSIVOS) {
     await prisma.limitedEdition.upsert({
       where: { slug: e.slug },
+      // soldUnits y status no se tocan: repetir el seed no debe borrar ventas reales
       update: {
         town: e.town,
         province: e.province,
@@ -119,8 +120,6 @@ async function main() {
         description: e.description,
         priceCents: e.priceCents,
         totalUnits: e.totalUnits,
-        soldUnits: e.soldUnits,
-        status: e.status,
         images: JSON.stringify(e.images),
       },
       create: {

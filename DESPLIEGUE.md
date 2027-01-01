@@ -94,7 +94,8 @@ por ahí en vez de por el panel web.
 
 1. Ve a https://dashboard.stripe.com/webhooks → "Add endpoint".
 2. URL del endpoint: `https://tu-sitio.netlify.app/api/webhook`
-3. Evento a escuchar: `checkout.session.completed`
+3. Eventos a escuchar: `checkout.session.completed` y
+   `checkout.session.async_payment_succeeded`
 4. Copia el "Signing secret" (`whsec_...`) y añádelo como `STRIPE_WEBHOOK_SECRET`
    en las variables de entorno de Netlify (paso 3.4), luego vuelve a
    desplegar (Netlify → Deploys → Trigger deploy).
