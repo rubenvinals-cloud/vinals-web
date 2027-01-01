@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
+import { getActiveProducts } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
 
 export const dynamic = "force-dynamic";
@@ -9,10 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ColeccionPage() {
-  const products = await prisma.product.findMany({
-    where: { active: true },
-    orderBy: { createdAt: "asc" },
-  });
+  const products = await getActiveProducts();
 
   return (
     <div className="container-vinals py-20">

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { DEMO_MODE } from "@/lib/demo";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/stripe";
 
@@ -9,6 +11,9 @@ export default async function CheckoutSuccessPage({
 }: {
   searchParams: Promise<{ session_id?: string }>;
 }) {
+  // En la demo no hay pedidos que confirmar.
+  if (DEMO_MODE) redirect("/carrito");
+
   const { session_id } = await searchParams;
 
   const order = session_id

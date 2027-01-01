@@ -6,6 +6,43 @@ cuentas ni iniciar sesión por ti). Están marcados claramente.
 
 ---
 
+## Opción rápida: publicar solo la demo
+
+Para enseñar la web sin crear base de datos ni cuenta de Stripe. Muestra los 3
+diseños fijos y las 4 ediciones de ejemplo, con un aviso de demostración
+arriba y la compra desactivada.
+
+**Hazlo tú:**
+
+1. Entra en https://app.netlify.com con tu cuenta de GitHub.
+2. "Add new project" → "Import a Git repository" → GitHub → autoriza el
+   acceso → elige `vinals-web`.
+3. Deja la configuración tal cual y **no añadas ninguna variable de entorno**.
+   Si ya existe `DATABASE_URL` en el proyecto o en tu equipo de Netlify, la web
+   no se compilará como demo.
+4. Pulsa "Publish" y espera a que termine.
+5. Comprueba que la web sea pública: en los equipos nuevos de Netlify los
+   proyectos nacen privados y tu amigo no podría abrirla. Pulsa "Make public",
+   o ve a Project configuration → General → Visitor access → Project
+   visibility.
+6. Comparte la URL `https://….netlify.app` que te da Netlify.
+
+**Cómo funciona:** si falta `DATABASE_URL` al compilar, la web sale en modo
+demo. Para pasar a la tienda real, sigue los pasos de abajo, añade las
+variables y **vuelve a desplegar**: el cambio no se aplica hasta entonces.
+Por eso `DATABASE_URL` debe estar disponible también durante la compilación
+(en Netlify, ámbito "Builds"), no solo en las funciones.
+
+Para verla en tu ordenador, sin `DATABASE_URL` en `.env` ni `.env.local`:
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+---
+
 ## 1. Base de datos Postgres gratuita (Neon)
 
 **Hazlo tú:**

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { getActiveProducts, getEditions } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
 import ExclusivoCard from "@/components/ExclusivoCard";
 
@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [products, editions] = await Promise.all([
-    prisma.product.findMany({ where: { active: true }, orderBy: { createdAt: "asc" } }),
-    prisma.limitedEdition.findMany({ orderBy: { createdAt: "asc" }, take: 3 }),
+    getActiveProducts(),
+    getEditions(3),
   ]);
 
   return (

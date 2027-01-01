@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
+import { DEMO_CHECKOUT_MESSAGE, DEMO_MODE } from "@/lib/demo";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 import type { CartItem } from "@/lib/types";
 
 export async function POST(request: Request) {
+  if (DEMO_MODE) {
+    return NextResponse.json({ error: DEMO_CHECKOUT_MESSAGE }, { status: 503 });
+  }
+
   const body = await request.json();
   const items: CartItem[] = body.items ?? [];
 
